@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Oswald", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-script: "Satisfy", "Brush Script MT", cursive;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #0f172a;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.ambient-glow-top {
+  background: radial-gradient(
+    circle,
+    rgba(236, 72, 153, 0.16) 0%,
+    rgba(124, 58, 237, 0.09) 46%,
+    transparent 72%
+  );
+}
+
+.ambient-glow-bottom {
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.14) 0%,
+    rgba(99, 102, 241, 0.08) 50%,
+    transparent 74%
+  );
+}
+
+.hero-monitor {
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+  padding: 6px;
+  border-radius: 26px;
+  box-shadow:
+    0 24px 56px -14px rgba(79, 70, 229, 0.34),
+    0 0 36px rgba(236, 72, 153, 0.18);
+}
+
+.hero-monitor-inner {
+  background: linear-gradient(160deg, #111827 0%, #1e1b4b 100%);
+  border-radius: 21px;
+  overflow: hidden;
+}
+
+.glass-dark {
+  background: rgba(17, 24, 39, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-slow {
+  animation: floatY 5.6s ease-in-out infinite;
+}
+
+.float-mid {
+  animation: floatY 4.6s ease-in-out 0.7s infinite;
+}
+
+.float-fast {
+  animation: floatY 3.9s ease-in-out 1.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float-slow,
+  .float-mid,
+  .float-fast {
+    animation: none;
+  }
+}
